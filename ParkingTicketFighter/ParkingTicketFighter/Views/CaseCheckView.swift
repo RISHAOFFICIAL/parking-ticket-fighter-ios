@@ -227,7 +227,9 @@ private struct PayInstructionsView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     CaseCheckView(ticket: SampleData.appFailureTicket)
         .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }
+#endif

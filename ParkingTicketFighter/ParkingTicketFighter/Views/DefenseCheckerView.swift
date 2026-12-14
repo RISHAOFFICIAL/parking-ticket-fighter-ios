@@ -155,7 +155,9 @@ struct DefenseCheckerView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     DefenseCheckerView(ticket: SampleData.appFailureTicket)
         .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }
+#endif

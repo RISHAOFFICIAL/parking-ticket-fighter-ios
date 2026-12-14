@@ -28,18 +28,26 @@ struct ContentView: View {
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
-                HomeView()
+                HomeView(onAddTicket: { selectedTab = .add })
                     .opacity(selectedTab == .home ? 1 : 0)
                     .disabled(selectedTab != .home)
+                    .allowsHitTesting(selectedTab == .home)
+                    .accessibilityHidden(selectedTab != .home)
                 TicketListView()
                     .opacity(selectedTab == .tickets ? 1 : 0)
                     .disabled(selectedTab != .tickets)
+                    .allowsHitTesting(selectedTab == .tickets)
+                    .accessibilityHidden(selectedTab != .tickets)
                 AddTicketView()
                     .opacity(selectedTab == .add ? 1 : 0)
                     .disabled(selectedTab != .add)
+                    .allowsHitTesting(selectedTab == .add)
+                    .accessibilityHidden(selectedTab != .add)
                 MoreView()
                     .opacity(selectedTab == .more ? 1 : 0)
                     .disabled(selectedTab != .more)
+                    .allowsHitTesting(selectedTab == .more)
+                    .accessibilityHidden(selectedTab != .more)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -48,26 +56,8 @@ struct ContentView: View {
         .tint(.ink)
         .preferredColorScheme(.light)
         .task {
-            seedSampleTicketsIfNeeded()
             await refreshReminders()
         }
-    }
-
-    /// First launch only: seed the store with the three real example
-    /// tickets from the project record, so the app shows real data
-    /// while it is being tested. Runs once; if the store already has
-    /// any tickets, it does nothing. Remove this before App Store
-    /// release: a real user must never see someone else's tickets.
-    private func seedSampleTicketsIfNeeded() {
-        let descriptor = FetchDescriptor<Ticket>()
-        guard let existing = try? modelContext.fetch(descriptor), existing.isEmpty else { return }
-        for ticket in SampleData.tickets {
-            modelContext.insert(ticket)
-            for item in SampleData.evidence(for: ticket) {
-                modelContext.insert(item)
-            }
-        }
-        try? modelContext.save()
     }
 
     /// Launch safety net: reschedules every ticket's reminders from

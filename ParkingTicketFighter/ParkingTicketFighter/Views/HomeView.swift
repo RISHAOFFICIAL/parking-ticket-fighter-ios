@@ -12,6 +12,7 @@ import SwiftData
 /// tabular numerals, deadlines are red marginalia, status is small
 /// caps text. Paper white always. No glass, no rounded cards.
 struct HomeView: View {
+    let onAddTicket: () -> Void
     @Query private var tickets: [Ticket]
     @State private var resultTicket: Ticket?
 
@@ -74,9 +75,10 @@ struct HomeView: View {
                     .font(.briefHeadline(20, relativeTo: .title3))
                 Text("Lifetime saved: \(Money.format(totalSaved)).")
                     .font(.subheadline.weight(.semibold))
-                Text("Every ticket is resolved. When a new one shows up, start from the Add Ticket tab.")
+                Text("Every ticket is resolved.")
                     .foregroundStyle(.ink.opacity(0.7))
             }
+            AppPrimaryButton(title: "Add a ticket", systemImage: "plus", action: onAddTicket)
         }
     }
 
@@ -118,7 +120,7 @@ struct HomeView: View {
                         .foregroundStyle(.ink.opacity(0.7))
                 }
             }
-            AppPrimaryButton(title: "Add a ticket", systemImage: "plus") {}
+            AppPrimaryButton(title: "Add a ticket", systemImage: "plus", action: onAddTicket)
         }
     }
 
@@ -198,6 +200,6 @@ struct TicketRow: View {
 }
 
 #Preview {
-    HomeView()
+    HomeView(onAddTicket: {})
         .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }

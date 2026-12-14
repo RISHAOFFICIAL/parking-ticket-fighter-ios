@@ -71,9 +71,11 @@ struct StatementEditorView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         StatementEditorView(ticket: SampleData.appFailureTicket)
     }
     .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }
+#endif

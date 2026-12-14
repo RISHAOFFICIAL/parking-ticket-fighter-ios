@@ -138,7 +138,9 @@ struct ResultCheckInView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     ResultCheckInView(ticket: SampleData.appFailureTicket, lifetimeSaved: 45.00)
         .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }
+#endif

@@ -199,10 +199,10 @@ struct ConfirmDetailsView: View {
         reading: OCRReading(
             fields: {
                 var fields = ParsedTicketFields()
-                fields.number = "Y18776021"
+                fields.number = "DEMO0002"
                 fields.zone = "105"
-                fields.location = "Cadillac Sq"
-                fields.plate = "7PAC20"
+                fields.location = "Example Street"
+                fields.plate = "DEMO002"
                 fields.fineAmount = 45.00
                 fields.issueDateInvalid = true
                 fields.issueDateText = "13/40/2026"

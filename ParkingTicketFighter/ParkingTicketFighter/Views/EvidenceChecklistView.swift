@@ -237,9 +237,11 @@ private struct EvidenceRowView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         EvidenceChecklistView(ticket: SampleData.appFailureTicket)
     }
     .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }
+#endif

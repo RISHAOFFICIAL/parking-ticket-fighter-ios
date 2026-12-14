@@ -39,6 +39,7 @@ struct AddTicketView: View {
     @State private var photoMessage: String?
     @State private var pendingReading: OCRReading?
     @State private var savedTicket: Ticket?
+    @State private var showingSaveError = false
 
     /// The form needs a ticket number, a zone, and a plate before
     /// anything can be saved. Location is optional.
@@ -77,6 +78,11 @@ struct AddTicketView: View {
             }
             .sheet(item: $savedTicket) { ticket in
                 CaseCheckView(ticket: ticket)
+            }
+            .alert("Ticket not saved", isPresented: $showingSaveError) {
+                Button("OK", role: .cancel) { }
+            } message: {
+                Text("Your entries are still here. Try saving again.")
             }
         }
     }
@@ -276,7 +282,13 @@ struct AddTicketView: View {
             modelContext.insert(item)
         }
         ticket.refreshVerdict()
-        try? modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            showingSaveError = true
+            return
+        }
         Task {
             await NotificationManager.requestPermissionIfNeeded()
             await NotificationManager.schedule(for: ticket)

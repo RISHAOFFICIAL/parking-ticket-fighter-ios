@@ -18,7 +18,6 @@
 		700000000000000000000009 /* TicketDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000009 /* TicketDetailView.swift */; };
 		70000000000000000000000A /* AddTicketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60000000000000000000000A /* AddTicketView.swift */; };
 		70000000000000000000000B /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60000000000000000000000B /* MoreView.swift */; };
-		70000000000000000000000C /* StubScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60000000000000000000000C /* StubScreens.swift */; };
 		70000000000000000000000E /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60000000000000000000000E /* AccountView.swift */; };
 		700000000000000000000010 /* EvidenceItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000010 /* EvidenceItem.swift */; };
 		700000000000000000000011 /* TicketOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600000000000000000000011 /* TicketOCR.swift */; };
@@ -50,7 +49,6 @@
 		600000000000000000000009 /* TicketDetailView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TicketDetailView.swift; sourceTree = "<group>"; };
 		60000000000000000000000A /* AddTicketView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddTicketView.swift; sourceTree = "<group>"; };
 		60000000000000000000000B /* MoreView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
-		60000000000000000000000C /* StubScreens.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StubScreens.swift; sourceTree = "<group>"; };
 		60000000000000000000000E /* AccountView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
 		600000000000000000000010 /* EvidenceItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EvidenceItem.swift; sourceTree = "<group>"; };
 		600000000000000000000011 /* TicketOCR.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TicketOCR.swift; sourceTree = "<group>"; };
@@ -131,7 +129,6 @@
 				600000000000000000000009 /* TicketDetailView.swift */,
 				60000000000000000000000A /* AddTicketView.swift */,
 				60000000000000000000000B /* MoreView.swift */,
-				60000000000000000000000C /* StubScreens.swift */,
 				60000000000000000000000E /* AccountView.swift */,
 				600000000000000000000015 /* PhotoCapture.swift */,
 				600000000000000000000016 /* ConfirmDetailsView.swift */,
@@ -245,7 +242,6 @@
 				700000000000000000000009 /* TicketDetailView.swift in Sources */,
 				70000000000000000000000A /* AddTicketView.swift in Sources */,
 				70000000000000000000000B /* MoreView.swift in Sources */,
-				70000000000000000000000C /* StubScreens.swift in Sources */,
 				70000000000000000000000E /* AccountView.swift in Sources */,
 				700000000000000000000010 /* EvidenceItem.swift in Sources */,
 				700000000000000000000011 /* TicketOCR.swift in Sources */,

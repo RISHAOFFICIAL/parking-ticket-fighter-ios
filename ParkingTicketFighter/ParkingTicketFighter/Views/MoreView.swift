@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// More / Resources. The Detroit filing routes with the exact facts,
-/// plus an index of every approved screen (S1 to S21) so the porting
-/// order is visible. Screens that are not ported yet open their stub.
+/// Account, Detroit filing resources, and a walkthrough for testers.
 ///
 /// Editorial Brief: paper white, ruled rows, kickers, serif headlines.
 struct MoreView: View {
@@ -75,7 +73,7 @@ struct MoreView: View {
                 Kicker(text: "How it works")
                     .padding(.bottom, 8)
                 NavigationLink {
-                    HowItWorksStub()
+                    HowItWorksView()
                 } label: {
                     HStack {
                         Label("How it works", systemImage: "list.number")
@@ -91,7 +89,7 @@ struct MoreView: View {
                 Divider()
                     .background(Color.ink.opacity(0.2))
                 NavigationLink {
-                    FilingInstructionsStub()
+                    FilingInstructionsView()
                 } label: {
                     HStack {
                         Label("Filing instructions", systemImage: "doc.text.fill")
@@ -109,15 +107,14 @@ struct MoreView: View {
     }
 
     private var aboutSection: some View {
-        Text("Native scaffold mirroring the approved web version. Detroit only. No payment is processed, no card is stored, and the app never files anything for you: you file your own packet, the app prepares it. Guidance only, not legal advice.")
+        Text("Beat the Meter helps you prepare a Detroit parking ticket packet. The app doesn’t charge you or file on your behalf. Guidance only, not legal advice.")
             .font(.footnote)
             .foregroundStyle(.ink.opacity(0.7))
     }
 }
 
-/// S2, How it works. Real copy from the approved flow, kept simple here
-/// until the first launch flow (S1 and S2) ports as its own pass.
-struct HowItWorksStub: View {
+/// A short overview of the ticket workflow.
+struct HowItWorksView: View {
     var body: some View {
         ZStack {
             Color.paper.ignoresSafeArea()
@@ -128,10 +125,10 @@ struct HowItWorksStub: View {
                             Kicker(text: "How it works")
                             stepRow(icon: "camera.fill", title: "Snap the ticket", detail: "Take a photo, upload one, or type the ticket number.")
                             stepRow(icon: "folder.fill", title: "Add your proof", detail: "Your paid session, your card charge, anything else that shows you paid.")
-                            stepRow(icon: "doc.richtext.fill", title: "Get your packet", detail: "A clean packet with your statement and evidence, plus exactly where and by when to file it in Detroit.")
+                            stepRow(icon: "doc.richtext.fill", title: "Get your packet", detail: "Preview or share a PDF with your statement and evidence.")
+                            stepRow(icon: "checkmark.circle", title: "File and track it", detail: "File it yourself, then mark it as filed and record the result in My Tickets.")
                         }
                     }
-                    StubBanner(note: "The welcome and how-it-works screens arrive in the first launch pass.")
                 }
                 .padding()
             }
@@ -155,7 +152,7 @@ struct HowItWorksStub: View {
 }
 
 /// S12, Filing instructions. The exact Detroit steps, in order.
-struct FilingInstructionsStub: View {
+struct FilingInstructionsView: View {
     var body: some View {
         ZStack {
             Color.paper.ignoresSafeArea()
@@ -175,7 +172,6 @@ struct FilingInstructionsStub: View {
                                 .foregroundStyle(.ink.opacity(0.7))
                         }
                     }
-                    StubBanner(note: "The per-ticket filing checklist is on the ticket detail screen, with mark-as-filed and the packet preview.")
                 }
                 .padding()
             }

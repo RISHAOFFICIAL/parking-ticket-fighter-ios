@@ -353,9 +353,11 @@ struct TicketDetailView: View {
     }
 }
 
+#if DEBUG
 #Preview {
     NavigationStack {
         TicketDetailView(ticket: SampleData.appFailureTicket)
     }
     .modelContainer(for: [Ticket.self, EvidenceItem.self], inMemory: true)
 }
+#endif
